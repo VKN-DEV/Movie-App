@@ -1,5 +1,11 @@
+import Header from "./component/Header";
+
 function App() {
-  return <div>Movie App</div>;
+  return (
+    <>
+      <Header />
+    </>
+  );
 }
 
 export default App;
