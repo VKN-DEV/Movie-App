@@ -1,4 +1,10 @@
-const Header = () => {
+const Header = ({
+  searchTerm,
+  setSearchTerm,
+}: {
+  searchTerm: string;
+  setSearchTerm: (value: string) => void;
+}) => {
   return (
     <header className="sticky border-b bg-bunker/10 border-shark">
       <div className="max-w-7xl m-auto px-6 py-4 flex justify-between">
@@ -17,6 +23,8 @@ const Header = () => {
             placeholder:text-waterloo transition-all focus:border-buttercup focus:ring-buttercup 
             focus:ring-1"
             placeholder="Search movies..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
       </div>
