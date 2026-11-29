@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 const Header = ({
   searchTerm,
   setSearchTerm,
@@ -16,7 +17,7 @@ const Header = ({
           </h1>
         </div>
         <div className="relative max-w-sm">
-          <search className="absolute top-1/2 -translate-y-1/2 text-waterloo h-4 w-4 left-3" />
+          <Search className="absolute top-1/2 -translate-y-1/2 text-waterloo h-4 w-4 left-3" />
           <input
             className="w-full rounded-xl border border-shark px-4 py-2 pl-10 
             text-sm bg-shark-light outline-none text-concrete 
