@@ -1,78 +1,11 @@
-# React + TypeScript + Vite
+# 🎬 The Movie WebApp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive movie discovery web application built with **React**, **TypeScript**, **Tailwind CSS**, and the **TMDB API**.
 
-Currently, two official plugins are available:
+## ✨ Key Features & UI Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+* **Header & Debounced Search:** Features custom branding and a real-time search bar powered by a 500ms `setTimeout` debounce and `useEffect` cleanup to prevent excessive API calls while typing.
+* **Featured Hero Banner:** Showcases a spotlight movie (e.g., *Inception*) layered beneath dual linear-gradient overlays, complete with plot overview, rating, release year, genre tags, and **Play Now** / **More Info** action buttons.
+* **Responsive Popular Movies Grid:** Dynamically fetches and displays the top 20 trending films from TMDB's `/discover/movie` endpoint in an adaptive layout that scales from 2 columns on mobile up to 5 columns on desktop.
+* **Interactive Movie Cards:** Displays poster artwork with smooth hover zoom effects (`scale-110`), 1-decimal star ratings, release dates, line-clamped titles, and an automatic SVG fallback placeholder when poster paths are missing.
+* **Live Search & Empty States:** Queries TMDB's `/search/movie` endpoint on input and renders a custom "No movies found" graphic tailored to the user's search term when zero matches are returned.
