@@ -1,12 +1,56 @@
 import { useEffect, useState } from "react";
-
 import { API_URL, IMAGE_PATH } from "../constants";
-
 import type { IMovie } from "../types/movie";
 import { Star } from "lucide-react";
+import TrailerModal from "./TrailerModal";
+import type { TDMBVideo } from "../types/TDMBVideo";
 
 const MovieList = ({ searchTerm }: { searchTerm: string }) => {
   const [movies, setMovies] = useState<IMovie[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [trailerKey, setTrailerKey] = useState<string | null>(null);
+  const [selectedMovieTitle, setSelectedMovieTitle] = useState("");
+  const [isLoadingTrailer, setIsLoadingTrailer] = useState(false);
+
+  const handleSelectMovie = async (movie: { id: number; title: string }) => {
+    setSelectedMovieTitle(movie.title);
+    setTrailerKey(null);
+    setIsLoadingTrailer(true);
+    setIsModalOpen(true);
+
+    try {
+      const response = await fetch(
+        `${API_URL}/movie/${movie.id}/videos?language=en-US`,
+        {
+          headers: {
+            accept: "application/json",
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_API_KEY}`,
+          },
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`TMDB Error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const videos: TDMBVideo[] = data.results || [];
+
+      const trailer =
+        videos.find(
+          (v) => v.site === "YouTube" && v.type === "Trailer" && v.official,
+        ) ||
+        videos.find((v) => v.site === "YouTube" && v.type === "Trailer") ||
+        videos.find((v) => v.site === "YouTube" && v.type === "Teaser");
+
+      setTrailerKey(trailer ? trailer.key : null);
+    } catch (err) {
+      console.error("Lỗi khi tải trailer:", err);
+      setTrailerKey(null);
+    } finally {
+      setIsLoadingTrailer(false);
+    }
+  };
 
   const fetchMovies = async (query = "") => {
     try {
@@ -69,7 +113,10 @@ const MovieList = ({ searchTerm }: { searchTerm: string }) => {
         {movies.map((movie) => (
           <div
             key={movie.id}
-            className="bg-woodsmoke rounded-lg overflow-hidden"
+            onClick={() =>
+              handleSelectMovie({ id: movie.id, title: movie.title })
+            }
+            className="cursor-pointer group relative rounded-lg overflow-hidden bg-zinc-900 transition-transform duration-300 hover:scale-105"
           >
             <div className="overflow-hidden">
               <img
@@ -98,6 +145,13 @@ const MovieList = ({ searchTerm }: { searchTerm: string }) => {
           </div>
         ))}
       </div>
+      <TrailerModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        trailerKey={trailerKey}
+        movieTitle={selectedMovieTitle}
+        isLoading={isLoadingTrailer}
+      />
     </div>
   );
 };
